@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #888888;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.katalogButton{
+@apply 
+  px-5 py-2 rounded-xl border border-slate-400 text-slate-200 font-medium shadow-sm transition-all duration-300  hover:bg-slate-700 hover:border-slate-300 hover:text-white hover:shadow-md hover:scale-105 active:scale-95
+}
+.headerStyle{
+  @apply mx-auto flex items-center gap-x-2 rounded-xl bg-stone-800 p-6 shadow-lg outline outline-black/5 dark:shadow-none dark:-outline-offset-1 dark:outline-white/10;
+}
+.loginButton{
+  @apply bg-gradient-to-r  from-sky-400 to-sky-600 text-white font-semibold px-6 py-2 rounded-xl shadow-md transition-all duration-300 hover:from-sky-500 hover:to-sky-700 hover:shadow-lg hover:scale-105 active:scale-95
+}
+.katalogListe{
+@apply px-4 py-2 rounded-md text-slate-200 hover:bg-stone-600 }
+.menuItemCard {
+  @apply bg-sky-700 rounded-lg shadow-md p-3 mb-2  /* Отступ снизу для разделения */
+         flex items-center gap-x-3 /* Расположение иконки и текста */
+         text-white font-medium text-left
+         transition-all duration-200
+         active:scale-95
+         hover:bg-slate-600 hover:shadow-lg;
+         
+  min-width: 200px;
+}
+.productCard {
+  @apply relative bg-white rounded-2xl shadow-lg overflow-hidden flex flex-col items-center justify-between
+         p-4 transition-all duration-300 hover:shadow-2xl hover:-translate-y-1 hover:scale-[1.02] cursor-pointer;
+}
+.productImage {
+  @apply w-32 h-32 object-contain rounded-lg transition-transform duration-300 group-hover:scale-110;
+}
+.productPrice {
+  @apply text-sky-600 font-bold text-base mt-1;
+}
+.productName {
+  @apply mt-3 text-center text-gray-800 font-semibold text-sm;
+}
